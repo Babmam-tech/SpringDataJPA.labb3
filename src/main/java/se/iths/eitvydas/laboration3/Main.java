@@ -10,13 +10,44 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        savePerson("Eitvydas", "Paplauskas", 2.0, LocalDate.of(2002, 11, 9));
-        List<Person> persons = getAllPersons();
-        for (Person p : persons) {
-            System.out.println(p);
+
+
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("1. Skapa ny person");
+            System.out.println("2. Visa alla personer");
+            System.out.println("3. Avsluta");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1" -> {
+                    System.out.println("Förnamn: ");
+                    String firstName = scanner.nextLine();
+                    System.out.println("Efternamn: ");
+                    String lastName = scanner.nextLine();
+                    System.out.println("Inkomst: ");
+                    Double income = Double.parseDouble(scanner.nextLine());
+                    System.out.println("Föddelsedag (yyyy-MM-dd): ");
+                    LocalDate dob = LocalDate.parse(scanner.nextLine());
+
+                    savePerson(firstName, lastName, income, dob);
+                }
+                case "2" -> {
+                    List<Person> persons = getAllPersons();
+                    for (Person p : persons) {
+                        System.out.println(p);
+                    }
+                }
+                case "3" -> running = false;
+                default -> System.out.println("Ogiltig val");
+            }
         }
     }
 
